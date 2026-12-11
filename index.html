@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17483d">
-  <meta name="description" content="퇴원 예정일에 맞춰 필요한 물품과 수령 방법을 정하고 가족에게 준비 계획을 공유하세요.">
-  <title>퇴원첫날 | 집으로 돌아오는 날의 준비</title>
+  <meta name="description" content="퇴원에 필요한 휠체어와 보행기를 당일 퀵으로 받을 수 있는지 확인하고 신청을 시연하세요.">
+  <title>퇴원첫날 | 퇴원 보조용품 당일 퀵</title>
   <style>:root {
   color-scheme: light;
   --ink: #173731;
@@ -45,6 +45,7 @@ nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offs
 .eyebrow span { width: 8px; height: 8px; border-radius: 50%; background: #447f63; }
 h1 { font-size: clamp(35px, 4.3vw, 59px); line-height: 1.13; font-weight: 700; letter-spacing: -.075em; color: #153e34; }
 .hero-content > p:not(.eyebrow) { margin-block: 16px 20px; color: #3a5c52; font-size: 15px; letter-spacing: -.035em; }
+.hero-content .button { margin: 0 4px 4px 0; }
 .button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid transparent; border-radius: 9px; padding: 9px 16px; font-size: 13px; font-weight: 700; transition: background .16s, border-color .16s; }
 .secondary { background: #f8faf3; border-color: #bfcec0; color: var(--forest); }
 .secondary:hover { background: #ecf5e7; border-color: #8aa18d; }
@@ -65,6 +66,8 @@ h1 { font-size: clamp(35px, 4.3vw, 59px); line-height: 1.13; font-weight: 700; l
 .workspace { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); align-items: start; gap: 20px; }
 #planner, #saved { scroll-margin-top: 16px; }
 .steps { display: grid; gap: 14px; }
+.example-mode { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; border: 1px solid #c3d9c7; border-radius: 10px; background: #eaf4e9; font-size: 13px; }
+.example-mode .button { min-height: 36px; padding: 5px 10px; }
 .panel { padding: 22px; border: 1px solid var(--line); background: var(--white); border-radius: 16px; }
 .panel-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
 h2 { font-size: 21px; line-height: 1.25; letter-spacing: -.055em; }
@@ -76,6 +79,7 @@ label { min-width: 0; }
 select, input[type="date"] { width: 100%; min-width: 0; min-height: 44px; padding: 9px 10px; border: 1px solid #aabbb1; border-radius: 8px; background: #fff; font-size: 14px; font-weight: 400; }
 input[type="checkbox"], input[type="radio"] { margin: 3px 0 0; width: 17px; height: 17px; accent-color: #236750; cursor: pointer; }
 .item-grid, .methods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.methods { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .item, .method { border: 1px solid var(--line); border-radius: 10px; cursor: pointer; padding: 12px; display: grid; grid-template-columns: 17px minmax(0, 1fr); gap: 2px 9px; align-items: start; }
 .item:hover, .method:hover { border-color: #8caa96; }
 .item:has(input:checked), .method:has(input:checked) { border-color: #78a38a; background: #edf6ed; }
@@ -133,6 +137,7 @@ textarea { width: 100%; min-height: 146px; resize: vertical; padding: 11px 12px;
   .hero-schedule li { padding: 7px 0; }
   .workspace { grid-template-columns: minmax(0, 1fr); }
   .summary { position: static; }
+  .methods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .site-footer .wrap { flex-wrap: wrap; justify-content: start; gap: 3px 12px; padding-block: 12px; }
 }
 @media (max-width: 350px) {
@@ -157,22 +162,27 @@ textarea { width: 100%; min-height: 146px; resize: vertical; padding: 11px 12px;
   <main id="top" class="wrap">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-content">
-        <p class="eyebrow"><span></span> 퇴원 준비 플래너</p>
-        <h1 id="hero-title">집으로 돌아오는 날,<br>미리 준비하세요.</h1>
-        <p>퇴원일에 맞춰 휠체어와 생활 보조용품의<br class="desktop-break"> 수령 일정과 비용을 확인하고 가족과 공유하세요.</p>
-        <button class="button secondary" id="load-example" type="button">예시 계획 불러오기 <span aria-hidden="true">↗</span></button>
+        <p class="eyebrow"><span></span> 서울 강서구 · 양천구 시연</p>
+        <h1 id="hero-title">퇴원하는 날,<br>보조용품 당일 퀵.</h1>
+        <p>휠체어와 보행기가 오늘 필요하다면<br class="desktop-break"> 도착 예상 시간과 비용부터 확인하세요.</p>
+        <button class="button primary" id="start-quick" type="button">당일 퀵 알아보기</button>
+        <button class="button secondary" id="load-example" type="button">예시 계획 불러오기</button>
       </div>
       <div class="hero-schedule">
-        <div class="hero-schedule-title"><span class="calendar-mark" aria-hidden="true"></span><span>우리 집 준비 일정</span></div>
+        <div class="hero-schedule-title"><span class="calendar-mark" aria-hidden="true"></span><span id="hero-schedule-title">당일 퀵 일정</span></div>
         <ol>
-          <li><span id="hero-before">퇴원 전</span><strong>필요 물품 확인</strong></li>
-          <li><span id="hero-delivery">수령일</span><strong id="hero-delivery-action">물품 받기</strong></li>
-          <li><span id="hero-discharge">퇴원일</span><strong>집으로 돌아오는 날</strong></li>
+          <li><span>접수 시간</span><strong id="hero-before">09:00~14:00</strong></li>
+          <li><span>물품 도착</span><strong id="hero-delivery">접수 후 약 2~4시간</strong></li>
+          <li><span>회수 일정</span><strong id="hero-return">대여 기간에 맞춰 회수</strong></li>
         </ol>
       </div>
     </section>
     <div class="workspace" id="planner">
       <form id="plan-form" class="steps">
+        <div id="example-mode" class="example-mode" hidden>
+          <span>예시 시각 <strong>오전 10:00</strong></span>
+          <button class="button secondary" id="use-current-time" type="button">현재 시각 적용</button>
+        </div>
         <section class="panel" aria-labelledby="date-heading">
           <header class="panel-header">
             <span class="step" aria-hidden="true">1</span>
@@ -206,18 +216,23 @@ textarea { width: 100%; min-height: 146px; resize: vertical; padding: 11px 12px;
         <section class="panel" aria-labelledby="method-heading">
           <header class="panel-header">
             <span class="step" aria-hidden="true">3</span>
-            <div><h2 id="method-heading">수령 방법</h2><p>기관에 대여를 문의하거나 문 앞 배송을 계획하세요.</p></div>
+            <div><h2 id="method-heading">수령 방법</h2><p>오늘 바로 받거나 다른 수령 방법을 선택하세요.</p></div>
           </header>
           <div class="methods" role="group" aria-labelledby="method-heading">
-            <label class="method"><input type="radio" name="method" value="delivery" checked><span><strong>문 앞 배송</strong><small>도착·회수 일정과 시연 비용 계산</small></span></label>
+            <label class="method"><input type="radio" name="method" value="quick" checked><span><strong>당일 퀵</strong><small>오늘 도착 · 오후 2시 접수 마감</small></span></label>
+            <label class="method"><input type="radio" name="method" value="delivery"><span><strong>예약 배송</strong><small>희망 날짜에 문 앞 배송</small></span></label>
             <label class="method"><input type="radio" name="method" value="public"><span><strong>공공 대여 문의</strong><small>기관 안내와 전화로 확인할 항목</small></span></label>
           </div>
-          <div id="delivery-fields" class="method-fields">
+          <div id="shipping-fields" class="method-fields">
+            <div id="quick-details" class="source-box">
+              <strong id="quick-clock">한국 시각으로 확인</strong>
+              <span>09:00부터 14:00 전까지 접수 가능 · 접수 후 약 2~4시간 내 도착</span>
+            </div>
             <div class="two-fields">
-              <label for="delivery">도착 희망일 <input id="delivery" name="delivery" type="date" required></label>
+              <label for="delivery" id="delivery-date-field" hidden>도착 희망일 <input id="delivery" name="delivery" type="date" required disabled></label>
               <label for="duration">대여 기간 <select id="duration" name="duration"><option value="3">3일</option><option value="7" selected>7일</option><option value="14">14일</option></select></label>
             </div>
-            <label for="slot">받을 시간 <select id="slot" name="slot"><option value="am">오전 (09:00–12:00)</option><option value="pm">오후 (13:00–18:00)</option></select></label>
+            <label for="slot" id="delivery-slot-field" hidden>받을 시간 <select id="slot" name="slot" disabled><option value="am">오전 (09:00–12:00)</option><option value="pm">오후 (13:00–18:00)</option></select></label>
           </div>
           <div id="public-fields" class="method-fields source-box" hidden>
             <a href="https://www.nhis.or.kr/renewal_popup/imgPopup17/" target="_blank" rel="noreferrer">국민건강보험공단 보조기기 대여 안내 ↗</a>
@@ -227,17 +242,17 @@ textarea { width: 100%; min-height: 146px; resize: vertical; padding: 11px 12px;
       </form>
       <aside class="summary panel" aria-labelledby="summary-heading">
         <header class="summary-header">
-          <div><p>준비 계획</p><h2 id="summary-heading">일정과 비용</h2></div>
+          <div><p id="summary-kicker">당일 퀵</p><h2 id="summary-heading">도착 시간과 비용</h2></div>
           <span id="plan-status" class="badge" data-tone="neutral"></span>
         </header>
         <div id="summary-detail" class="summary-detail"></div>
         <p id="validation" class="callout" role="status"></p>
         <button type="submit" form="plan-form" id="save-plan" class="button primary" disabled>계획 저장</button>
-        <p id="scope-note" class="fine-print">배송 단가와 재고는 시연 데이터입니다. 저장한 계획은 이 브라우저에 보관됩니다.</p>
+        <p id="scope-note" class="fine-print">시연용 신청입니다. 입력한 내용은 이 브라우저에 저장됩니다.</p>
       </aside>
     </div>
     <section class="panel saved" id="saved" aria-labelledby="saved-heading">
-      <header class="panel-header"><div><h2 id="saved-heading">저장한 계획</h2><p id="saved-helper">계획을 저장하면 가족에게 보낼 메시지를 만들 수 있어요.</p></div></header>
+      <header class="panel-header"><div><h2 id="saved-heading">저장한 계획</h2><p id="saved-helper">퀵을 신청하거나 계획을 저장하면 가족에게 보낼 메시지가 여기에 표시됩니다.</p></div></header>
       <div id="saved-controls" hidden>
         <label for="share-text" class="sr-only">가족과 공유할 계획</label>
         <textarea id="share-text" readonly rows="7"></textarea>
@@ -260,10 +275,17 @@ const equipment = {
   shower: { name: "샤워 의자", daily: 2500, leadDays: 3 },
 };
 const areas = {
-  gangseo: { name: "서울 강서구", shipping: 16000, extraLeadDays: 0, outOfStock: [] },
-  yangcheon: { name: "서울 양천구", shipping: 20000, extraLeadDays: 1, outOfStock: ["shower"] },
-  other: { name: "기타 지역", shipping: null, extraLeadDays: 0, outOfStock: [] },
+  gangseo: { name: "서울 강서구", quickFee: 24000, shipping: 16000, extraLeadDays: 0, outOfStock: [] },
+  yangcheon: { name: "서울 양천구", quickFee: 28000, shipping: 20000, extraLeadDays: 1, outOfStock: ["shower"] },
+  other: { name: "기타 지역", quickFee: null, shipping: null, extraLeadDays: 0, outOfStock: [] },
 };
+const methodNames = { quick: "당일 퀵", delivery: "예약 배송", public: "공공 대여 문의" };
+const quickHours = { opens: 9 * 60, closes: 14 * 60, minWait: 2 * 60, maxWait: 4 * 60 };
+const exampleMinutes = 10 * 60;
+const koreanClock = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit",
+  hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+});
 const slots = { am: "오전 (09:00–12:00)", pm: "오후 (13:00–18:00)" };
 const durationOptions = [3, 7, 14];
 const storageKey = "first-day-plan-v1";
@@ -274,13 +296,19 @@ const formFields = form.elements;
 const itemInputs = [...form.querySelectorAll('input[name="item"]')];
 const saveButton = byId("save-plan");
 const won = (value) => value.toLocaleString("ko-KR") + "원";
+let exampleMode = false;
 
-function todayKey() {
-  const date = new Date();
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return year + "-" + month + "-" + day;
+function currentTime() {
+  const parts = Object.fromEntries(koreanClock.formatToParts(new Date()).map(({ type, value }) => [type, value]));
+  return {
+    date: parts.year + "-" + parts.month + "-" + parts.day,
+    minutes: exampleMode ? exampleMinutes : Number(parts.hour) * 60 + Number(parts.minute),
+  };
+}
+
+function formatTime(minutes) {
+  const hour = String(Math.floor(minutes / 60)).padStart(2, "0");
+  return hour + ":" + String(minutes % 60).padStart(2, "0");
 }
 
 function validDate(value) {
@@ -298,7 +326,7 @@ function addDays(value, days) {
 function shortDate(value) {
   if (!validDate(value)) return "—";
   const [year, month, day] = value.split("-").map(Number);
-  return (year === Number(todayKey().slice(0, 4)) ? "" : year + "년 ") + month + "월 " + day + "일";
+  return (year === Number(currentTime().date.slice(0, 4)) ? "" : year + "년 ") + month + "월 " + day + "일";
 }
 
 function formPlan() {
@@ -314,9 +342,10 @@ function formPlan() {
   };
 }
 
-function assessment(plan, today) {
+function assessment(plan, time) {
+  const today = time.date;
   if (!validDate(plan.discharge)) return invalid("퇴원 예정일을 선택해 주세요.", "neutral");
-  if (plan.discharge < today) return invalid("오늘 이후의 퇴원 예정일을 선택해 주세요.");
+  if (plan.discharge < today) return invalid("오늘 또는 그 이후의 퇴원 예정일을 선택해 주세요.");
   if (!plan.items.length) return invalid("필요한 물품을 한 가지 이상 선택해 주세요.", "neutral");
 
   if (plan.method === "public") {
@@ -336,6 +365,20 @@ function assessment(plan, today) {
     return invalid(names + " 재고가 없는 시연 상황이에요. 선택을 바꾸거나 공공 대여로 문의해 보세요.");
   }
 
+  if (plan.method === "quick") {
+    if (time.minutes < quickHours.opens) return invalid("오늘 오전 9시부터 당일 퀵을 신청할 수 있어요.");
+    if (time.minutes >= quickHours.closes) {
+      return invalid("오늘 당일 퀵 접수는 오후 2시에 마감됐어요. 예약 배송이나 공공 대여 문의를 확인해 주세요.");
+    }
+    return deliveryQuote(plan, {
+      date: today,
+      window: formatTime(time.minutes + quickHours.minWait) + "~" + formatTime(time.minutes + quickHours.maxWait),
+      shipping: area.quickFee,
+      status: "당일 신청 가능",
+      message: "지금 신청하면 표시된 시간에 오늘 받을 수 있어요.",
+    });
+  }
+
   const leadDays = Math.max(...plan.items.map((id) => equipment[id].leadDays));
   const earliest = addDays(today, leadDays + area.extraLeadDays);
   if (plan.discharge < earliest) {
@@ -345,16 +388,28 @@ function assessment(plan, today) {
   if (plan.delivery < earliest) return invalid("선택 물품의 가장 빠른 도착일은 " + shortDate(earliest) + "이에요.");
   if (plan.delivery > plan.discharge) return invalid("퇴원 예정일 당일이나 그 전에 받을 날짜를 선택해 주세요.");
 
+  return deliveryQuote(plan, {
+    date: plan.delivery,
+    window: slots[plan.slot],
+    shipping: area.shipping,
+    status: "일정 가능",
+    message: "선택한 물품을 퇴원일까지 받을 수 있는 시연 일정이에요.",
+  });
+}
+
+function deliveryQuote(plan, { date, window, shipping, status, message }) {
   const rent = plan.items.reduce((sum, id) => sum + equipment[id].daily * plan.days, 0);
   return {
     ready: true,
     tone: "ready",
-    status: "일정 가능",
-    message: "선택한 물품을 퇴원일까지 받을 수 있는 시연 일정이에요.",
-    returns: addDays(plan.delivery, plan.days),
+    status,
+    message,
+    arrives: date,
+    window,
+    returns: addDays(date, plan.days),
     rent,
-    shipping: area.shipping,
-    total: rent + area.shipping,
+    shipping,
+    total: rent + shipping,
   };
 }
 
@@ -379,64 +434,71 @@ function rowGroup(target, rows) {
   target.append(list);
 }
 
-function refreshPlan() {
-  const plan = formPlan();
-  const today = todayKey();
-  const report = assessment(plan, today);
-  const usesDelivery = plan.method === "delivery";
+function refreshPlan(plan = formPlan(), time = currentTime()) {
+  const today = time.date;
+  const report = assessment(plan, time);
+  const quick = plan.method === "quick";
+  const scheduled = plan.method === "delivery";
+  const ships = quick || scheduled;
   const region = areas[plan.region];
   const maxDelivery = validDate(plan.discharge) ? plan.discharge : "";
   formFields.discharge.min = today;
   formFields.delivery.min = today;
   formFields.delivery.max = maxDelivery;
-  byId("delivery-fields").hidden = !usesDelivery;
-  byId("public-fields").hidden = usesDelivery;
-  for (const field of [formFields.delivery, formFields.duration, formFields.slot]) field.disabled = !usesDelivery;
+  byId("shipping-fields").hidden = !ships;
+  byId("quick-details").hidden = !quick;
+  byId("public-fields").hidden = ships;
+  byId("delivery-date-field").hidden = !scheduled;
+  byId("delivery-slot-field").hidden = !scheduled;
+  formFields.delivery.disabled = !scheduled;
+  formFields.slot.disabled = !scheduled;
+  formFields.duration.disabled = !ships;
+  byId("example-mode").hidden = !exampleMode;
+  byId("quick-clock").textContent = (exampleMode ? "예시 시각 " : "현재 한국 시각 ") + formatTime(time.minutes);
 
   for (const input of itemInputs) {
     const detail = input.closest(".item").querySelector(".item-price");
-    const unavailable = usesDelivery && region.outOfStock.includes(input.value);
-    detail.textContent = usesDelivery ? (unavailable ? "시연 재고 없음" : "1일 " + won(equipment[input.value].daily)) : "기관에 대여 여부 문의";
+    const unavailable = ships && region.outOfStock.includes(input.value);
+    detail.textContent = ships ? (unavailable ? "시연 재고 없음" : "1일 " + won(equipment[input.value].daily)) : "기관에 대여 여부 문의";
     detail.dataset.unavailable = String(unavailable);
   }
 
-  byId("hero-before").textContent = validDate(plan.discharge) ? shortDate(today) : "퇴원 전";
-  byId("hero-delivery").textContent = report.returns ? shortDate(plan.delivery) : (usesDelivery ? "수령일" : "기관 문의");
-  byId("hero-delivery-action").textContent = usesDelivery ? "물품 받기" : "재고·수령일 확인";
-  byId("hero-discharge").textContent = validDate(plan.discharge) ? shortDate(plan.discharge) : "퇴원일";
+  byId("hero-before").textContent = exampleMode ? "예시 시각 10:00" : "09:00~14:00";
+  byId("hero-delivery").textContent = quick && report.arrives ? "오늘 " + report.window : "접수 후 약 2~4시간";
+  byId("hero-return").textContent = quick && report.returns ? shortDate(report.returns) : "대여 기간에 맞춰 회수";
 
   const badge = byId("plan-status");
   badge.textContent = report.status;
   badge.dataset.tone = report.tone;
+  byId("summary-kicker").textContent = methodNames[plan.method];
 
   const summary = byId("summary-detail");
   summary.replaceChildren();
   rowGroup(summary, [
     ["퇴원", shortDate(plan.discharge)],
     ["물품", plan.items.map((id) => equipment[id].name).join(", ") || "선택 대기"],
-    ["수령", usesDelivery ? "문 앞 배송" : "공공 대여 문의"],
   ]);
-  if (report.returns) {
+  if (report.arrives) {
     rowGroup(summary, [
-      ["도착", shortDate(plan.delivery) + " · " + (plan.slot === "am" ? "오전" : "오후")],
+      ["예상 도착", quick ? "오늘 " + report.window : shortDate(report.arrives) + " · " + report.window],
       ["회수", shortDate(report.returns)],
     ]);
     rowGroup(summary, [
       ["물품 대여료", won(report.rent)],
-      ["왕복 배송료", won(report.shipping)],
+      [quick ? "퀵 배송·회수" : "왕복 배송료", won(report.shipping)],
       ["시연 합계", won(report.total), true],
     ]);
-  } else if (!usesDelivery) {
+  } else if (!ships) {
     rowGroup(summary, [["수령일·비용", "기관 문의 후 확인"]]);
   }
   const validation = byId("validation");
   validation.textContent = report.message;
   validation.dataset.tone = report.tone;
   saveButton.disabled = !report.ready;
-  saveButton.textContent = usesDelivery ? "배송 계획 저장" : "문의 계획 저장";
-  byId("scope-note").textContent = usesDelivery
-    ? "배송 단가와 재고는 시연 데이터입니다. 저장한 계획은 이 브라우저에 보관됩니다."
-    : "계획을 이 브라우저에 저장하세요. 대여 신청과 일정 확인은 기관에 문의하세요.";
+  saveButton.textContent = quick ? "당일 퀵 시연 신청" : (scheduled ? "배송 계획 저장" : "문의 계획 저장");
+  byId("scope-note").textContent = ships
+    ? "재고와 비용은 시연 값입니다. 신청 내용은 이 브라우저에 저장됩니다."
+    : "대여 신청과 일정 확인은 기관에 문의하세요.";
   return report;
 }
 
@@ -459,10 +521,11 @@ function readSaved() {
     if (!plan || !Object.hasOwn(areas, plan.region) || !validDate(plan.discharge)) return null;
     if (!Array.isArray(plan.items) || new Set(plan.items).size !== plan.items.length ||
         !plan.items.every((id) => Object.hasOwn(equipment, id))) return null;
-    if (!["delivery", "public"].includes(plan.method) || !durationOptions.includes(plan.days) ||
+    if (!Object.hasOwn(methodNames, plan.method) || !durationOptions.includes(plan.days) ||
         !Object.hasOwn(slots, plan.slot)) return null;
     if (plan.method === "delivery" && !validDate(plan.delivery)) return null;
-    return assessment(plan, record.created).ready ? record : null;
+    if (plan.method === "quick" && !Number.isInteger(record.minutes)) return null;
+    return assessment(plan, { date: record.created, minutes: record.minutes }).ready ? record : null;
   } catch {
     return null;
   }
@@ -471,17 +534,17 @@ function readSaved() {
 let saved = readSaved();
 
 function familyMessage(record) {
-  const { plan, created } = record;
-  const report = assessment(plan, created);
+  const { plan, created, minutes } = record;
+  const report = assessment(plan, { date: created, minutes });
   const lines = [
-    plan.method === "delivery" ? "퇴원첫날 · 배송 계획 (시연)" : "퇴원첫날 · 공공 대여 문의 계획",
+    plan.method === "quick" ? "퇴원첫날 · 당일 퀵 신청 (시연)" : "퇴원첫날 · " + methodNames[plan.method] + " 계획",
     "퇴원 예정 " + plan.discharge,
     "지역 " + areas[plan.region].name,
     "필요 물품 " + plan.items.map((id) => equipment[id].name).join(", "),
   ];
-  if (plan.method === "delivery") {
+  if (report.arrives) {
     lines.push(
-      "도착 희망 " + plan.delivery + " " + slots[plan.slot],
+      "예상 도착 " + report.arrives + " " + report.window,
       "회수 예정 " + report.returns + " (" + plan.days + "일 대여)",
       "시연 합계 " + won(report.total) + " (대여 " + won(report.rent) + " · 왕복 배송 " + won(report.shipping) + ")",
     );
@@ -497,8 +560,8 @@ function familyMessage(record) {
 function showSaved() {
   byId("saved-controls").hidden = saved === null;
   byId("saved-helper").textContent = saved
-    ? "아래 메시지를 복사해서 가족이 사용하는 채팅에 붙여 넣으세요."
-    : "계획을 저장하면 가족에게 보낼 메시지를 만들 수 있어요.";
+    ? (saved.plan.method === "quick" ? "저장한 당일 퀵 시연 신청 내용을 가족과 공유하세요." : "아래 메시지를 복사해서 가족에게 보낼 수 있어요.")
+    : "퀵을 신청하거나 계획을 저장하면 가족에게 보낼 메시지가 여기에 표시됩니다.";
   byId("share-text").value = saved ? familyMessage(saved) : "";
 }
 
@@ -508,22 +571,38 @@ function saveFeedback(message) {
   feedback.hidden = !message;
 }
 
-form.addEventListener("input", refreshPlan);
+form.addEventListener("input", () => refreshPlan());
+byId("start-quick").addEventListener("click", () => {
+  exampleMode = false;
+  formFields.method.value = "quick";
+  if (!formFields.discharge.value) formFields.discharge.value = currentTime().date;
+  refreshPlan();
+  formFields.region.focus({ preventScroll: true });
+  byId("planner").scrollIntoView({ block: "start" });
+});
 byId("load-example").addEventListener("click", () => {
-  const today = todayKey();
+  exampleMode = true;
+  const today = currentTime().date;
   applyPlan({
-    region: "gangseo", discharge: addDays(today, 3), items: ["wheelchair", "walker"],
-    method: "delivery", delivery: addDays(today, 2), days: 7, slot: "am",
+    region: "gangseo", discharge: today, items: ["wheelchair", "walker"],
+    method: "quick", delivery: "", days: 7, slot: "am",
   });
   formFields.region.focus({ preventScroll: true });
   byId("planner").scrollIntoView({ block: "start" });
 });
+byId("use-current-time").addEventListener("click", () => {
+  exampleMode = false;
+  refreshPlan();
+  formFields.region.focus({ preventScroll: true });
+});
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  if (!refreshPlan().ready) return;
-  saved = { created: todayKey(), plan: formPlan() };
-  let message = "계획을 이 브라우저에 저장했어요.";
+  const plan = formPlan();
+  const time = currentTime();
+  if (!refreshPlan(plan, time).ready) return;
+  saved = { created: time.date, minutes: time.minutes, example: exampleMode, plan };
+  let message = plan.method === "quick" ? "당일 퀵 시연 신청을 저장했어요." : "계획을 이 브라우저에 저장했어요.";
   try {
     localStorage.setItem(storageKey, JSON.stringify(saved));
   } catch {
@@ -549,6 +628,7 @@ byId("copy-plan").addEventListener("click", async () => {
 
 byId("restore-plan").addEventListener("click", () => {
   if (!saved) return;
+  exampleMode = saved.example === true;
   applyPlan(saved.plan);
   formFields.region.focus({ preventScroll: true });
   byId("planner").scrollIntoView({ block: "start" });
@@ -570,6 +650,7 @@ byId("clear-plan").addEventListener("click", () => {
 
 refreshPlan();
 showSaved();
+window.setInterval(() => refreshPlan(), 60_000);
 </script>
 </body>
 </html>
