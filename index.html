@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17483d">
-  <meta name="description" content="부모님이 집에 도착하기 전에 물품, 수령 담당과 이동편이 준비됐는지 확인하세요.">
-  <title>퇴원첫날 | 귀가 전 준비 계획</title>
+  <meta name="description" content="집갈채비에서 부모님 퇴원날의 물품 수령, 이동편과 집 출입을 준비하고 가족과 일정을 공유하세요.">
+  <title>집갈채비 | 부모님 퇴원날 준비</title>
   <style>:root {
   color-scheme: light;
   --ink: #173731;
@@ -167,7 +167,7 @@ textarea { width: 100%; min-height: 146px; resize: vertical; padding: 11px 12px;
   <a class="skip" href="#planner">준비 계획으로 건너뛰기</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>퇴원첫날</a>
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>집갈채비</a>
       <nav aria-label="주 메뉴"><a href="#planner">준비 계획</a><a href="#saved">저장한 계획</a></nav>
     </div>
   </header>
@@ -176,7 +176,7 @@ textarea { width: 100%; min-height: 146px; resize: vertical; padding: 11px 12px;
       <div class="hero-content">
         <p class="eyebrow"><span></span> 서울 강서구 · 양천구 시연</p>
         <h1 id="hero-title">부모님이 집에<br>도착하기 전에.</h1>
-        <p>물품이 제때 오는지, 누가 받을지 확인하고<br class="desktop-break"> 가족과 같은 준비 계획을 공유하세요.</p>
+        <p>퇴원날 물품을 제때 받을 수 있는지 확인하고,<br class="desktop-break"> 이동편과 수령 담당을 가족과 함께 정해요.</p>
         <button class="button primary" id="start-quick" type="button">귀가 준비 시작</button>
         <button class="button secondary" id="load-example" type="button">예시 계획 불러오기</button>
       </div>
@@ -298,7 +298,7 @@ textarea { width: 100%; min-height: 146px; resize: vertical; padding: 11px 12px;
       <p class="feedback" id="save-feedback" role="status" hidden></p>
     </section>
   </main>
-  <footer class="site-footer"><div class="wrap"><strong>퇴원첫날</strong><span>기말 프로젝트 MVP · 연락처나 환자 정보 없이 시연 가능</span></div></footer>
+  <footer class="site-footer"><div class="wrap"><strong>집갈채비</strong><span>퇴원날 준비를 위한 가족 플래너</span></div></footer>
   <script>"use strict";
 
 const equipment = {
@@ -670,7 +670,7 @@ function familyMessage(record) {
   const report = assessment(plan, { date: created, minutes });
   const status = preparation(plan, { date: created, minutes }, report);
   const lines = [
-    record.request ? "퇴원첫날 · 당일 퀵 신청 (시연)" : "퇴원첫날 · 가족 준비 계획",
+    record.request ? "집갈채비 · 당일 퀵 신청 (시연)" : "집갈채비 · 가족 준비 계획",
     "귀가 예정 " + plan.discharge + (validTime(plan.homeTime) ? " " + plan.homeTime : ""),
     "지역 " + areas[plan.region].name,
     "필요 물품 " + plan.items.map((id) => equipment[id].name).join(", "),
