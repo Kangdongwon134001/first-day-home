@@ -89,6 +89,7 @@ input[type="checkbox"], input[type="radio"] { margin: 3px 0 0; width: 17px; heig
 .method strong, .method small { display: block; }
 .method-fields { margin-top: 14px; display: grid; gap: 12px; }
 .source-box { padding: 12px 14px; background: #edf6ed; border-radius: 10px; font-size: 13px; gap: 6px; }
+#quick-details { display: grid; }
 .source-box a { font-weight: 700; text-underline-offset: 3px; width: fit-content; }
 .source-box ul { padding-left: 18px; margin: 0; color: var(--muted); }
 .family-fields { display: grid; gap: 10px; font-size: 13px; }
@@ -101,6 +102,7 @@ input[type="checkbox"], input[type="radio"] { margin: 3px 0 0; width: 17px; heig
 .readiness-list strong[data-ready="true"] { color: #245d3c; }
 .method small[data-tone="ready"] { color: #245d3c; }
 .method small[data-tone="warn"] { color: var(--warn); }
+.route-price { display: block; font-weight: 700; }
 .summary { position: sticky; top: 16px; }
 .summary-header { display: flex; align-items: start; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--line); padding-bottom: 15px; }
 .summary-header p { margin-bottom: 4px; color: var(--muted); font-size: 12px; font-weight: 700; }
@@ -501,9 +503,14 @@ function routeOptions(plan, time) {
     } else if (method === "delivery" && !quote.arrives && validDate(plan.discharge) && plan.items.length) {
       label = "희망일 입력 후 비교";
     }
-    if (quote.returns) label += " · " + won(quote.total);
     const target = byId(method + "-route");
     target.textContent = label;
+    if (quote.returns) {
+      const price = document.createElement("span");
+      price.className = "route-price";
+      price.textContent = won(quote.total);
+      target.append(price);
+    }
     target.dataset.tone = fit.state === "fits" ? "ready" : (quote.tone === "warn" || fit.state === "overlap" || fit.state === "late" ? "warn" : "neutral");
     return { method, name, fit };
   });
