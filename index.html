@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17483d">
-  <meta name="description" content="집갈채비에서 부모님 퇴원날의 물품 수령, 이동편과 집 출입을 준비하고 가족과 일정을 공유하세요.">
+  <meta name="description" content="집갈채비에서 부모님 퇴원날의 물품 수령부터 집에 온 뒤 첫날 돌봄까지 가족과 같이 정리하세요.">
   <title>집갈채비 | 부모님 퇴원날 준비</title>
   <style>:root {
   color-scheme: light;
@@ -64,7 +64,7 @@ h1 { font-size: clamp(35px, 4.3vw, 59px); line-height: 1.13; font-weight: 700; l
 .hero-schedule li span { font-size: 12px; color: #d3e5d7; font-weight: 700; }
 .hero-schedule li strong { font-size: 14px; letter-spacing: -.035em; }
 .workspace { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); align-items: start; gap: 20px; }
-#planner, #saved { scroll-margin-top: 16px; }
+#planner, #saved, #first-day-care { scroll-margin-top: 16px; }
 .steps { display: grid; gap: 14px; }
 .example-mode { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; border: 1px solid #c3d9c7; border-radius: 10px; background: #eaf4e9; font-size: 13px; }
 .example-mode .button { min-height: 36px; padding: 5px 10px; }
@@ -96,6 +96,19 @@ input[type="checkbox"], input[type="radio"] { margin: 3px 0 0; width: 17px; heig
 .family-fields > label:first-child { display: grid; gap: 5px; font-weight: 700; }
 .check-line { display: flex; align-items: center; gap: 9px; min-height: 29px; cursor: pointer; }
 .check-line input { margin-block: 0; }
+.no-gear { margin: 0 0 10px; font-size: 13px; }
+.care-result { display: grid; margin-top: 14px; gap: 6px; }
+.care-result h3 { margin: 0; font-size: 14px; }
+.care-result li + li { margin-top: 3px; }
+.care-result li[data-tone="warn"] { color: var(--warn); font-weight: 700; }
+.care-result p { margin-block: 4px 6px; }
+.care-links { display: flex; flex-wrap: wrap; gap: 5px 13px; }
+.care-summary-link { display: block; width: fit-content; margin-top: 7px; font-size: 12px; font-weight: 700; text-underline-offset: 3px; }
+.service-guide { margin-bottom: 24px; font-size: 13px; }
+.service-guide summary { cursor: pointer; font-weight: 700; }
+.service-guide dl { display: grid; gap: 11px; margin: 12px 0 0; }
+.service-guide dt { font-weight: 700; }
+.service-guide dd { margin: 2px 0 0; color: var(--muted); }
 .readiness-list { display: grid; list-style: none; margin: 0; padding: 9px 0; gap: 4px; border-bottom: 1px solid var(--line); }
 .readiness-list li { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 12px; }
 .readiness-list strong { color: var(--warn); text-align: right; overflow-wrap: anywhere; }
@@ -156,6 +169,8 @@ textarea { width: 100%; min-height: 146px; resize: vertical; padding: 11px 12px;
   .hero { padding: 17px; }
   h1 { font-size: 30px; }
   .methods { grid-template-columns: 1fr; }
+  nav { gap: 8px; }
+  nav a { font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -168,7 +183,7 @@ textarea { width: 100%; min-height: 146px; resize: vertical; padding: 11px 12px;
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>집갈채비</a>
-      <nav aria-label="주 메뉴"><a href="#planner">준비 계획</a><a href="#saved">저장한 계획</a></nav>
+      <nav aria-label="주 메뉴"><a href="#planner">귀가 준비</a><a href="#first-day-care">첫날 돌봄</a><a href="#saved">저장한 계획</a></nav>
     </div>
   </header>
   <main id="top" class="wrap">
@@ -176,7 +191,7 @@ textarea { width: 100%; min-height: 146px; resize: vertical; padding: 11px 12px;
       <div class="hero-content">
         <p class="eyebrow"><span></span> 서울 강서구 · 양천구 시연</p>
         <h1 id="hero-title">부모님이 집에<br>도착하기 전에.</h1>
-        <p>퇴원날 물품을 제때 받을 수 있는지 확인하고,<br class="desktop-break"> 이동편과 수령 담당을 가족과 함께 정해요.</p>
+        <p>퇴원날 물품 수령부터 집에서 보내는 첫날까지,<br class="desktop-break"> 가족이 맡을 일과 도움이 필요한 시간을 확인해요.</p>
         <button class="button primary" id="start-quick" type="button">귀가 준비 시작</button>
         <button class="button secondary" id="load-example" type="button">예시 계획 불러오기</button>
       </div>
@@ -221,6 +236,7 @@ textarea { width: 100%; min-height: 146px; resize: vertical; padding: 11px 12px;
             <span class="step" aria-hidden="true">2</span>
             <div><h2 id="gear-heading">필요 물품</h2><p>이미 필요하다고 확인한 물품을 골라 주세요.</p></div>
           </header>
+          <label class="check-line no-gear"><input type="checkbox" name="noGear"> 따로 대여할 물품이 없어요</label>
           <div class="item-grid" id="items" role="group" aria-labelledby="gear-heading">
             <label class="item" data-item="wheelchair"><input type="checkbox" name="item" value="wheelchair"><span class="item-name">휠체어</span><span class="item-price"></span></label>
             <label class="item" data-item="walker"><input type="checkbox" name="item" value="walker"><span class="item-name">보행기</span><span class="item-price"></span></label>
@@ -228,7 +244,7 @@ textarea { width: 100%; min-height: 146px; resize: vertical; padding: 11px 12px;
             <label class="item" data-item="shower"><input type="checkbox" name="item" value="shower"><span class="item-name">샤워 의자</span><span class="item-price"></span></label>
           </div>
         </section>
-        <section class="panel" aria-labelledby="method-heading">
+        <section class="panel" id="methods-panel" aria-labelledby="method-heading">
           <header class="panel-header">
             <span class="step" aria-hidden="true">3</span>
             <div><h2 id="method-heading">수령 방법 비교</h2><p>귀가 전에 받을 수 있는 방법을 비교해 선택하세요.</p></div>
@@ -264,11 +280,50 @@ textarea { width: 100%; min-height: 146px; resize: vertical; padding: 11px 12px;
             <div><h2 id="readiness-heading">가족이 확인할 일</h2><p>물품 외에 누가 받고, 어떻게 귀가할지도 정해 두세요.</p></div>
           </header>
           <div class="family-fields">
-            <label for="receiver">물품 수령 담당
+            <label for="receiver" id="receiver-field">물품 수령 담당
               <select id="receiver" name="receiver"><option value="">아직 미정</option><option value="me">내가 받기</option><option value="family">다른 가족이 받기</option><option value="helper">이웃·지인과 협의 완료</option></select>
             </label>
             <label class="check-line"><input type="checkbox" name="ride"> 귀가 이동편을 정했어요</label>
             <label class="check-line"><input type="checkbox" name="entry"> 열쇠나 공동현관 출입을 확인했어요</label>
+          </div>
+        </section>
+        <section class="panel" id="first-day-care" aria-labelledby="care-heading">
+          <header class="panel-header">
+            <span class="step" aria-hidden="true">5</span>
+            <div><h2 id="care-heading">귀가 후 첫날 돌봄</h2><p>집에 도착한 뒤 곁에 있을 사람과 첫 식사를 정해 두세요.</p></div>
+          </header>
+          <div class="two-fields care-fields">
+            <label for="care-helper">곁에 있을 사람
+              <select id="care-helper" name="careHelper">
+                <option value="">아직 확인하지 않음</option>
+                <option value="family">가족이 함께 있어요</option>
+                <option value="seek">도움을 알아봐야 해요</option>
+                <option value="service">외부 도움 일정을 확인했어요</option>
+                <option value="none">따로 도움이 필요 없어요</option>
+              </select>
+            </label>
+            <label for="care-meal">첫 식사
+              <select id="care-meal" name="careMeal">
+                <option value="">아직 확인하지 않음</option>
+                <option value="family">가족이 준비해요</option>
+                <option value="ready">이미 준비했어요</option>
+                <option value="seek">식사 지원을 알아봐야 해요</option>
+              </select>
+            </label>
+            <label for="care-start" id="care-start-field" hidden><span id="care-start-label">도움이 시작되는 시각</span>
+              <input id="care-start" name="careStart" type="time" disabled>
+            </label>
+          </div>
+          <div class="source-box care-result">
+            <h3>첫날에 확인할 일</h3>
+            <ul id="care-checks" aria-live="polite"></ul>
+            <div id="care-support" hidden>
+              <p>문의할 때는 필요한 시작 시각, 이용 대상과 비용을 확인하세요.</p>
+              <div class="care-links">
+                <a id="care-public-link" href="https://www.mohw.go.kr/menu.es?mid=a60200000000" target="_blank" rel="noreferrer">지역사회 통합돌봄 안내</a>
+                <a id="care-private-link" href="https://www.carenation.kr/service/care-info/" target="_blank" rel="noreferrer">민간 방문간병 안내</a>
+              </div>
+            </div>
           </div>
         </section>
       </form>
@@ -278,6 +333,7 @@ textarea { width: 100%; min-height: 146px; resize: vertical; padding: 11px 12px;
           <span id="plan-status" class="badge" data-tone="neutral"></span>
         </header>
         <ul id="readiness-list" class="readiness-list" aria-label="귀가 준비 확인 항목"></ul>
+        <a href="#first-day-care" id="care-summary-link" class="care-summary-link">첫날 돌봄 확인</a>
         <div id="summary-detail" class="summary-detail"></div>
         <p id="validation" class="callout" role="status"></p>
         <button type="submit" form="plan-form" id="save-plan" class="button primary" disabled>계획 저장</button>
@@ -297,6 +353,14 @@ textarea { width: 100%; min-height: 146px; resize: vertical; padding: 11px 12px;
       </div>
       <p class="feedback" id="save-feedback" role="status" hidden></p>
     </section>
+    <details class="panel service-guide">
+      <summary>기존 서비스와 집갈채비는 어떻게 다른가요?</summary>
+      <dl>
+        <div><dt>국민건강보험공단 · 복지용구 업체</dt><dd>보조용품의 대여와 배송을 알아볼 수 있어요. 집갈채비에서는 확인한 수령 시각을 귀가 시각과 비교해요.</dd></div>
+        <div><dt>서울시 돌봄SOS · 지역사회 통합돌봄</dt><dd>대상에 따라 식사·일시재가 등 지원을 안내하거나 연계해요. 집갈채비에서는 집에 먼저 도착하는 시간과 도움이 시작되는 시간 사이를 확인해요.</dd></div>
+        <div><dt>케어네이션 등 민간 간병 서비스</dt><dd>조건에 맞는 방문간병을 알아볼 수 있어요. 집갈채비에서는 가족이 맡을 시간과 외부에 도움을 요청할 시간을 함께 정리해요.</dd></div>
+      </dl>
+    </details>
   </main>
   <footer class="site-footer"><div class="wrap"><strong>집갈채비</strong><span>퇴원날 준비를 위한 가족 플래너</span></div></footer>
   <script>"use strict";
@@ -324,6 +388,12 @@ const receivers = { me: "내가 받기", family: "다른 가족", helper: "이�
 const durationOptions = [3, 7, 14];
 const storageKey = "first-day-plan-v1";
 const publicGuide = "https://www.nhis.or.kr/renewal_popup/imgPopup17/";
+const careSources = {
+  seoul: { title: "서울시 돌봄SOS 안내", url: "https://mediahub.seoul.go.kr/archives/2017185" },
+  national: { title: "지역사회 통합돌봄 안내", url: "https://www.mohw.go.kr/menu.es?mid=a60200000000" },
+  private: { title: "민간 방문간병 안내 · 케어네이션", url: "https://www.carenation.kr/service/care-info/" },
+};
+const mealPlans = { family: "가족이 준비", ready: "준비 완료", seek: "식사 지원 문의 필요" };
 const byId = (id) => document.getElementById(id);
 const form = byId("plan-form");
 const formFields = form.elements;
@@ -374,11 +444,13 @@ function shortDate(value) {
 
 function formPlan() {
   const method = formFields.method.value;
+  const noGear = formFields.noGear.checked;
   return {
     region: formFields.region.value,
     discharge: formFields.discharge.value,
     homeTime: formFields.homeTime.value,
-    items: itemInputs.filter((input) => input.checked).map((input) => input.value),
+    items: noGear ? [] : itemInputs.filter((input) => input.checked).map((input) => input.value),
+    noGear,
     method,
     delivery: formFields.delivery.value,
     days: Number(formFields.duration.value),
@@ -388,6 +460,9 @@ function formPlan() {
     receiver: formFields.receiver.value,
     ride: formFields.ride.checked,
     entry: formFields.entry.checked,
+    careHelper: formFields.careHelper.value,
+    careStart: formFields.careStart.value,
+    careMeal: formFields.careMeal.value,
   };
 }
 
@@ -395,6 +470,7 @@ function assessment(plan, time) {
   const today = time.date;
   if (!validDate(plan.discharge)) return invalid("귀가 예정일을 선택해 주세요.", "neutral");
   if (plan.discharge < today) return invalid("오늘 또는 그 이후의 귀가 예정일을 선택해 주세요.");
+  if (plan.noGear) return { ready: true, message: "이동편과 집 출입을 확인하고 첫날 돌봄 계획을 저장하세요." };
   if (!plan.items.length) return invalid("필요한 물품을 한 가지 이상 선택해 주세요.", "neutral");
 
   if (plan.method === "public") {
@@ -483,13 +559,59 @@ function arrivalFit(plan, quote) {
 function preparation(plan, time, quote) {
   const fit = arrivalFit(plan, quote);
   const checks = [
-    ["물품 일정", fit.label, fit.state === "fits"],
-    ["수령 담당", receivers[plan.receiver] || "미정", Boolean(receivers[plan.receiver])],
     ["귀가 이동편", plan.ride ? "확인" : "미정", plan.ride],
     ["집 출입", plan.entry ? "확인" : "미확인", plan.entry],
   ];
-  const canSave = validDate(plan.discharge) && plan.discharge >= time.date && validTime(plan.homeTime) && plan.items.length > 0;
-  return { fit, checks, canSave, canRequest: canSave && plan.method === "quick" && fit.state === "fits" && Boolean(receivers[plan.receiver]) };
+  if (!plan.noGear) checks.unshift(
+    ["물품 일정", fit.label, fit.state === "fits"],
+    ["수령 담당", receivers[plan.receiver] || "미정", Boolean(receivers[plan.receiver])],
+  );
+  const canSave = validDate(plan.discharge) && plan.discharge >= time.date && validTime(plan.homeTime) && (plan.noGear || plan.items.length > 0);
+  return { fit, checks, canSave, canRequest: canSave && !plan.noGear && plan.method === "quick" && fit.state === "fits" && Boolean(receivers[plan.receiver]) };
+}
+
+function firstDayStatus(plan) {
+  const hasStart = plan.careHelper === "family" || plan.careHelper === "service";
+  const helper = plan.careHelper === "family" ? "가족" : "외부 돌봄";
+  let companion = { value: "곁에 있을 사람 확인 필요", pending: true };
+  if (plan.careHelper === "none") {
+    companion = { value: "별도 동반 도움 없음", pending: false };
+  } else if (plan.careHelper === "seek") {
+    companion = { value: "귀가 직후부터 도움을 맡을 곳에 문의", pending: true, support: true };
+  } else if (hasStart) {
+    if (!validTime(plan.homeTime) || !validTime(plan.careStart)) {
+      companion = { value: "귀가 시각과 도움이 시작되는 시각 입력 필요", pending: true };
+    } else if (minutesOf(plan.careStart) > minutesOf(plan.homeTime)) {
+      companion = { value: plan.homeTime + "~" + plan.careStart + " 곁에 있을 사람 확인 필요", pending: true, support: true };
+    } else {
+      companion = { value: "귀가 시각에 " + helper + " 도움 예정", pending: false };
+    }
+  }
+  const meal = { value: mealPlans[plan.careMeal] || "첫 식사 준비 확인 필요", pending: !plan.careMeal || plan.careMeal === "seek" };
+  const support = plan.region === "gangseo" || plan.region === "yangcheon" ? careSources.seoul : careSources.national;
+  return { companion, meal, hasStart, support, showSupport: Boolean(companion.support) || plan.careMeal === "seek" };
+}
+
+function renderFirstDay(plan) {
+  const care = firstDayStatus(plan);
+  byId("care-start-field").hidden = !care.hasStart;
+  formFields.careStart.disabled = !care.hasStart;
+  byId("care-start-label").textContent = plan.careHelper === "family" ? "귀가 당일 가족이 오는 시각" : "귀가 당일 외부 도움이 시작되는 시각";
+  const list = byId("care-checks");
+  const rows = [care.companion, care.meal].map((item) => {
+    const row = document.createElement("li");
+    row.textContent = item.value;
+    row.dataset.tone = item.pending ? "warn" : "ready";
+    return row;
+  });
+  if (list.textContent !== rows.map((row) => row.textContent).join("")) list.replaceChildren(...rows);
+  byId("care-support").hidden = !care.showSupport;
+  byId("care-public-link").href = care.support.url;
+  byId("care-public-link").textContent = care.support.title;
+  byId("care-private-link").hidden = !care.companion.support;
+  byId("care-private-link").textContent = careSources.private.title;
+  const pending = Number(care.companion.pending) + Number(care.meal.pending);
+  byId("care-summary-link").textContent = pending ? "첫날 돌봄 · 확인할 일 " + pending + "개" : "첫날 돌봄 · 계획 입력 완료";
 }
 
 function routeOptions(plan, time) {
@@ -553,13 +675,17 @@ function refreshPlan(plan = formPlan(), time = currentTime()) {
   const today = time.date;
   const report = assessment(plan, time);
   const status = preparation(plan, time, report);
-  const alternative = routeOptions(plan, time);
+  const alternative = plan.noGear ? undefined : routeOptions(plan, time);
   const quick = plan.method === "quick";
   const scheduled = plan.method === "delivery";
   const ships = quick || scheduled;
   const region = areas[plan.region];
   const maxDelivery = validDate(plan.discharge) ? plan.discharge : "";
   formFields.discharge.min = today;
+  byId("items").hidden = plan.noGear;
+  byId("methods-panel").hidden = plan.noGear;
+  byId("receiver-field").hidden = plan.noGear;
+  for (const input of itemInputs) input.disabled = plan.noGear;
   formFields.delivery.min = today;
   formFields.delivery.max = maxDelivery;
   byId("shipping-fields").hidden = !ships;
@@ -584,21 +710,22 @@ function refreshPlan(plan = formPlan(), time = currentTime()) {
 
   byId("hero-before").textContent = validDate(plan.discharge) && validTime(plan.homeTime)
     ? shortDate(plan.discharge) + " " + plan.homeTime : "날짜와 시간 정하기";
-  byId("hero-delivery").textContent = report.arrives ? status.fit.label : "귀가 전 도착 확인";
-  byId("hero-return").textContent = receivers[plan.receiver] || "수령 담당 정하기";
+  byId("hero-delivery").textContent = plan.noGear ? "대여할 물품 없음" : (report.arrives ? status.fit.label : "귀가 전 도착 확인");
+  byId("hero-return").textContent = plan.noGear ? "가족이 확인할 일 보기" : (receivers[plan.receiver] || "수령 담당 정하기");
 
   const badge = byId("plan-status");
   const done = status.checks.filter(([, , ready]) => ready).length;
   badge.textContent = "준비 " + done + " / " + status.checks.length;
   badge.dataset.tone = done === status.checks.length ? "ready" : (report.tone === "warn" ? "warn" : "neutral");
-  byId("summary-kicker").textContent = methodNames[plan.method];
+  byId("summary-kicker").textContent = plan.noGear ? "귀가 준비" : methodNames[plan.method];
   renderReadiness(status);
+  renderFirstDay(plan);
 
   const summary = byId("summary-detail");
   summary.replaceChildren();
   rowGroup(summary, [
     ["귀가", shortDate(plan.discharge) + (validTime(plan.homeTime) ? " " + plan.homeTime : "")],
-    ["물품", plan.items.map((id) => equipment[id].name).join(", ") || "선택 대기"],
+    ["물품", plan.noGear ? "대여 필요 없음" : (plan.items.map((id) => equipment[id].name).join(", ") || "선택 대기")],
   ]);
   if (report.returns) {
     rowGroup(summary, [
@@ -610,7 +737,7 @@ function refreshPlan(plan = formPlan(), time = currentTime()) {
       [quick ? "퀵 배송·회수" : "왕복 배송료", won(report.shipping)],
       ["시연 합계", won(report.total), true],
     ]);
-  } else if (!ships) {
+  } else if (!ships && !plan.noGear) {
     rowGroup(summary, [["집에 도착", report.arrives ? shortDate(report.arrives) + " " + report.window : "기관 문의 후 확인"]]);
   }
   const validation = byId("validation");
@@ -622,7 +749,7 @@ function refreshPlan(plan = formPlan(), time = currentTime()) {
   validation.dataset.tone = compareIssue ? "warn" : (report.tone || "neutral");
   saveButton.disabled = !status.canSave;
   saveButton.textContent = status.canRequest ? "당일 퀵 시연 신청" : "준비 계획 저장";
-  byId("scope-note").textContent = ships
+  byId("scope-note").textContent = plan.noGear ? "준비 계획은 이 브라우저에 저장됩니다." : ships
     ? "재고와 비용은 시연 값입니다. 신청 내용은 이 브라우저에 저장됩니다."
     : "대여 신청과 일정 확인은 기관에 문의하세요.";
   return status;
@@ -631,6 +758,7 @@ function refreshPlan(plan = formPlan(), time = currentTime()) {
 function applyPlan(plan) {
   formFields.region.value = plan.region;
   formFields.discharge.value = plan.discharge;
+  formFields.noGear.checked = Boolean(plan.noGear);
   formFields.homeTime.value = plan.homeTime || "";
   formFields.method.value = plan.method;
   formFields.delivery.value = plan.delivery;
@@ -641,6 +769,9 @@ function applyPlan(plan) {
   formFields.receiver.value = plan.receiver || "";
   formFields.ride.checked = Boolean(plan.ride);
   formFields.entry.checked = Boolean(plan.entry);
+  formFields.careHelper.value = plan.careHelper || "";
+  formFields.careStart.value = plan.careStart || "";
+  formFields.careMeal.value = plan.careMeal || "";
   for (const input of itemInputs) input.checked = plan.items.includes(input.value);
   refreshPlan();
 }
@@ -669,20 +800,21 @@ function familyMessage(record) {
   const { plan, created, minutes } = record;
   const report = assessment(plan, { date: created, minutes });
   const status = preparation(plan, { date: created, minutes }, report);
+  const care = firstDayStatus(plan);
   const lines = [
     record.request ? "집갈채비 · 당일 퀵 신청 (시연)" : "집갈채비 · 가족 준비 계획",
     "귀가 예정 " + plan.discharge + (validTime(plan.homeTime) ? " " + plan.homeTime : ""),
     "지역 " + areas[plan.region].name,
-    "필요 물품 " + plan.items.map((id) => equipment[id].name).join(", "),
-    "수령 방법 " + methodNames[plan.method],
   ];
+  if (plan.noGear) lines.push("대여할 물품 없음");
+  else lines.push("필요 물품 " + plan.items.map((id) => equipment[id].name).join(", "), "수령 방법 " + methodNames[plan.method]);
   if (report.returns) {
     lines.push(
       "예상 도착 " + report.arrives + " " + report.window,
       "회수 예정 " + report.returns + " (" + plan.days + "일 대여)",
       "시연 합계 " + won(report.total) + " (대여 " + won(report.rent) + " · 왕복 배송 " + won(report.shipping) + ")",
     );
-  } else if (plan.method === "public") {
+  } else if (!plan.noGear && plan.method === "public") {
     if (report.arrives) lines.push("집에 가져오는 시각 " + report.arrives + " " + report.window);
     lines.push(
       "확인할 것 · 대여 가능 품목과 재고 / 신청 요건과 방문 장소 / 퇴원 전 수령과 반납 기한",
@@ -690,6 +822,9 @@ function familyMessage(record) {
     );
   }
   lines.push(...status.checks.map(([label, value]) => label + " · " + value));
+  lines.push("첫날 돌봄 · " + care.companion.value, "첫 식사 · " + care.meal.value);
+  if (care.showSupport) lines.push(care.support.title + " " + care.support.url);
+  if (care.companion.support) lines.push(careSources.private.title + " " + careSources.private.url);
   return lines.join("\n");
 }
 
@@ -722,6 +857,7 @@ byId("load-example").addEventListener("click", () => {
   applyPlan({
     region: "gangseo", discharge: today, homeTime: "13:00", items: ["wheelchair", "walker"],
     method: "quick", delivery: "", days: 7, slot: "am", receiver: "family", ride: true, entry: true,
+    careHelper: "family", careStart: "18:00", careMeal: "family",
   });
   formFields.region.focus({ preventScroll: true });
   byId("planner").scrollIntoView({ block: "start" });
