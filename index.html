@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17483d">
+  <meta name="description" content="퇴원 예정일에 맞춰 필요한 물품과 수령 방법을 정하고 가족에게 준비 계획을 공유하세요.">
+  <title>퇴원첫날 | 집으로 돌아오는 날의 준비</title>
+  <style>:root {
+  color-scheme: light;
+  --ink: #173731;
+  --forest: #17483d;
+  --muted: #526761;
+  --mint: #e0efe4;
+  --cream: #f6f7f2;
+  --white: #fff;
+  --line: #d5ded6;
+  --warn: #724515;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  font-synthesis: none;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--cream); color: var(--ink); font-size: 15px; line-height: 1.55; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+a { color: inherit; }
+h1, h2, p { margin: 0; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #147365; outline-offset: 3px; }
+.wrap { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+.skip, .sr-only { clip-path: inset(50%); overflow: hidden; position: absolute; white-space: nowrap; width: 1px; height: 1px; }
+.skip:focus { clip-path: none; width: auto; height: auto; padding: 12px; z-index: 5; background: white; left: 12px; top: 12px; }
+.site-header { border-bottom: 1px solid var(--line); background: #fafbf7; }
+.header-inner, .site-footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 66px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: 20px; letter-spacing: -.055em; font-weight: 700; }
+.brand-mark { position: relative; width: 33px; height: 33px; border-radius: 10px; background: var(--forest); display: grid; place-items: center; }
+.brand-mark::before { content: ""; width: 15px; height: 16px; background: #d5ecc0; clip-path: polygon(50% 0,100% 44%,100% 100%,61% 100%,61% 66%,39% 66%,39% 100%,0 100%,0 44%); }
+nav { display: flex; align-items: center; gap: 22px; }
+nav a { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 700; }
+nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.hero { margin-block: 30px 26px; padding: 40px 48px; background: #e0ede2; border: 1px solid #d2e4d5; border-radius: 24px; display: grid; grid-template-columns: 1.2fr .9fr; align-items: center; gap: 36px; }
+.eyebrow { color: #37675b; font-size: 13px; font-weight: 700; letter-spacing: -.015em; margin-bottom: 13px; display: flex; align-items: center; gap: 7px; }
+.eyebrow span { width: 8px; height: 8px; border-radius: 50%; background: #447f63; }
+h1 { font-size: clamp(35px, 4.3vw, 59px); line-height: 1.13; font-weight: 700; letter-spacing: -.075em; color: #153e34; }
+.hero-content > p:not(.eyebrow) { margin-block: 16px 20px; color: #3a5c52; font-size: 15px; letter-spacing: -.035em; }
+.button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid transparent; border-radius: 9px; padding: 9px 16px; font-size: 13px; font-weight: 700; transition: background .16s, border-color .16s; }
+.secondary { background: #f8faf3; border-color: #bfcec0; color: var(--forest); }
+.secondary:hover { background: #ecf5e7; border-color: #8aa18d; }
+.primary { background: var(--forest); color: white; }
+.primary:not(:disabled):hover { background: #0a342c; }
+.primary:disabled { background: #e0e7e2; color: #556762; }
+.bare { background: none; color: #685449; }
+.bare:hover { background: #f5eee7; }
+.hero-schedule { margin: 0; padding: 24px; border-radius: 16px; background: #1b4a3e; color: #fff; box-shadow: 0 12px 20px #17373114; }
+.hero-schedule-title { display: flex; gap: 9px; align-items: center; font-size: 15px; font-weight: 700; margin-bottom: 16px; }
+.calendar-mark { width: 15px; height: 15px; border: 1.5px solid #cce7c1; border-radius: 3px; position: relative; }
+.calendar-mark::before { content: ""; position: absolute; top: 3px; left: 0; right: 0; height: 1px; background: #cce7c1; }
+.hero-schedule ol { list-style: none; padding: 0; margin: 0; }
+.hero-schedule li { display: grid; grid-template-columns: minmax(66px, .6fr) 1.4fr; align-items: center; gap: 6px 10px; border-top: 1px solid #507367; padding: 10px 0; }
+.hero-schedule li:last-child { padding-bottom: 2px; }
+.hero-schedule li span { font-size: 12px; color: #d3e5d7; font-weight: 700; }
+.hero-schedule li strong { font-size: 14px; letter-spacing: -.035em; }
+.workspace { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); align-items: start; gap: 20px; }
+#planner, #saved { scroll-margin-top: 16px; }
+.steps { display: grid; gap: 14px; }
+.panel { padding: 22px; border: 1px solid var(--line); background: var(--white); border-radius: 16px; }
+.panel-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+h2 { font-size: 21px; line-height: 1.25; letter-spacing: -.055em; }
+.panel-header p { margin-top: 5px; color: var(--muted); font-size: 13px; letter-spacing: -.02em; }
+.step { display: grid; place-items: center; flex: 0 0 29px; height: 29px; border-radius: 9px; background: var(--mint); color: var(--forest); font-size: 13px; font-weight: 700; }
+.two-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+label { min-width: 0; }
+.two-fields > label, .method-fields > label { display: grid; gap: 5px; font-size: 13px; font-weight: 700; }
+select, input[type="date"] { width: 100%; min-width: 0; min-height: 44px; padding: 9px 10px; border: 1px solid #aabbb1; border-radius: 8px; background: #fff; font-size: 14px; font-weight: 400; }
+input[type="checkbox"], input[type="radio"] { margin: 3px 0 0; width: 17px; height: 17px; accent-color: #236750; cursor: pointer; }
+.item-grid, .methods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.item, .method { border: 1px solid var(--line); border-radius: 10px; cursor: pointer; padding: 12px; display: grid; grid-template-columns: 17px minmax(0, 1fr); gap: 2px 9px; align-items: start; }
+.item:hover, .method:hover { border-color: #8caa96; }
+.item:has(input:checked), .method:has(input:checked) { border-color: #78a38a; background: #edf6ed; }
+.item-name, .method strong { font-size: 14px; font-weight: 700; }
+.item-price, .method small { grid-column: 2; color: var(--muted); font-size: 12px; }
+.item-price[data-unavailable="true"] { color: var(--warn); }
+.method strong, .method small { display: block; }
+.method-fields { margin-top: 14px; display: grid; gap: 12px; }
+.source-box { padding: 12px 14px; background: #edf6ed; border-radius: 10px; font-size: 13px; gap: 6px; }
+.source-box a { font-weight: 700; text-underline-offset: 3px; width: fit-content; }
+.source-box ul { padding-left: 18px; margin: 0; color: var(--muted); }
+.summary { position: sticky; top: 16px; }
+.summary-header { display: flex; align-items: start; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--line); padding-bottom: 15px; }
+.summary-header p { margin-bottom: 4px; color: var(--muted); font-size: 12px; font-weight: 700; }
+.badge { background: #edf0eb; border-radius: 7px; padding: 4px 8px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.badge[data-tone="ready"] { background: #e1f1df; color: #245d3c; }
+.badge[data-tone="warn"] { background: #f8efdf; color: var(--warn); }
+.summary-detail { padding-block: 11px; }
+.summary-detail dl { margin: 0; }
+.summary-detail dl + dl { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px; }
+.detail-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 4px 0; font-size: 13px; }
+.detail-row dt { color: var(--muted); flex-shrink: 0; }
+.detail-row dd { margin: 0; text-align: right; font-weight: 700; overflow-wrap: anywhere; }
+.detail-row.total { margin-top: 5px; padding-top: 8px; border-top: 1px solid var(--line); }
+.detail-row.total dd { color: #174b3b; font-size: 24px; line-height: 1.25; letter-spacing: -.045em; }
+.callout { color: #425b50; background: #eef3ec; padding: 10px 12px; border-radius: 8px; font-size: 12px; }
+.callout[data-tone="warn"] { color: var(--warn); background: #fbf2e4; }
+.summary .primary { width: 100%; margin-top: 12px; }
+.fine-print { font-size: 11px; color: var(--muted); margin-top: 8px; }
+.saved { margin-block: 16px 30px; }
+.saved:has(#saved-controls[hidden]) .panel-header { margin-bottom: 0; }
+textarea { width: 100%; min-height: 146px; resize: vertical; padding: 11px 12px; border: 1px solid #9caf9e; border-radius: 9px; background: #f9fbf7; font-size: 13px; }
+.saved-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
+.feedback { margin-top: 8px; font-size: 13px; color: var(--forest); font-weight: 700; }
+.site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+.site-footer strong { color: var(--ink); }
+@media (max-width: 850px) {
+  .wrap { width: min(100% - 40px, 730px); }
+  .hero { gap: 24px; padding: 32px; }
+  .workspace { gap: 13px; }
+  .panel { padding: 17px; }
+}
+@media (max-width: 680px) {
+  .wrap { width: calc(100% - 28px); }
+  .header-inner { min-height: 56px; }
+  nav { gap: 12px; }
+  nav a { font-size: 12px; }
+  .brand { font-size: 18px; }
+  .brand-mark { width: 29px; height: 29px; }
+  .hero { margin-block: 14px; padding: 22px; border-radius: 17px; grid-template-columns: 1fr; gap: 17px; }
+  .desktop-break { display: none; }
+  .hero-content > p:not(.eyebrow) { margin-block: 12px 14px; }
+  .hero-schedule { padding: 14px 16px; }
+  .hero-schedule-title { margin-bottom: 8px; }
+  .hero-schedule li { padding: 7px 0; }
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+  .summary { position: static; }
+  .site-footer .wrap { flex-wrap: wrap; justify-content: start; gap: 3px 12px; padding-block: 12px; }
+}
+@media (max-width: 350px) {
+  .hero { padding: 17px; }
+  h1 { font-size: 30px; }
+  .methods { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+</style>
+</head>
+<body>
+  <a class="skip" href="#planner">준비 계획으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>퇴원첫날</a>
+      <nav aria-label="주 메뉴"><a href="#planner">준비 계획</a><a href="#saved">저장한 계획</a></nav>
+    </div>
+  </header>
+  <main id="top" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="eyebrow"><span></span> 퇴원 준비 플래너</p>
+        <h1 id="hero-title">집으로 돌아오는 날,<br>미리 준비하세요.</h1>
+        <p>퇴원일에 맞춰 휠체어와 생활 보조용품의<br class="desktop-break"> 수령 일정과 비용을 확인하고 가족과 공유하세요.</p>
+        <button class="button secondary" id="load-example" type="button">예시 계획 불러오기 <span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="hero-schedule">
+        <div class="hero-schedule-title"><span class="calendar-mark" aria-hidden="true"></span><span>우리 집 준비 일정</span></div>
+        <ol>
+          <li><span id="hero-before">퇴원 전</span><strong>필요 물품 확인</strong></li>
+          <li><span id="hero-delivery">수령일</span><strong id="hero-delivery-action">물품 받기</strong></li>
+          <li><span id="hero-discharge">퇴원일</span><strong>집으로 돌아오는 날</strong></li>
+        </ol>
+      </div>
+    </section>
+    <div class="workspace" id="planner">
+      <form id="plan-form" class="steps">
+        <section class="panel" aria-labelledby="date-heading">
+          <header class="panel-header">
+            <span class="step" aria-hidden="true">1</span>
+            <div><h2 id="date-heading">퇴원 일정</h2><p>물품을 사용할 지역과 퇴원 예정일을 선택하세요.</p></div>
+          </header>
+          <div class="two-fields">
+            <label for="region">받을 지역
+              <select id="region" name="region" required>
+                <option value="gangseo">서울 강서구</option>
+                <option value="yangcheon">서울 양천구</option>
+                <option value="other">기타 지역</option>
+              </select>
+            </label>
+            <label for="discharge">퇴원 예정일
+              <input id="discharge" name="discharge" type="date" required>
+            </label>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="gear-heading">
+          <header class="panel-header">
+            <span class="step" aria-hidden="true">2</span>
+            <div><h2 id="gear-heading">필요 물품</h2><p>이미 필요하다고 확인한 물품을 골라 주세요.</p></div>
+          </header>
+          <div class="item-grid" id="items" role="group" aria-labelledby="gear-heading">
+            <label class="item" data-item="wheelchair"><input type="checkbox" name="item" value="wheelchair"><span class="item-name">휠체어</span><span class="item-price"></span></label>
+            <label class="item" data-item="walker"><input type="checkbox" name="item" value="walker"><span class="item-name">보행기</span><span class="item-price"></span></label>
+            <label class="item" data-item="crutches"><input type="checkbox" name="item" value="crutches"><span class="item-name">목발</span><span class="item-price"></span></label>
+            <label class="item" data-item="shower"><input type="checkbox" name="item" value="shower"><span class="item-name">샤워 의자</span><span class="item-price"></span></label>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="method-heading">
+          <header class="panel-header">
+            <span class="step" aria-hidden="true">3</span>
+            <div><h2 id="method-heading">수령 방법</h2><p>기관에 대여를 문의하거나 문 앞 배송을 계획하세요.</p></div>
+          </header>
+          <div class="methods" role="group" aria-labelledby="method-heading">
+            <label class="method"><input type="radio" name="method" value="delivery" checked><span><strong>문 앞 배송</strong><small>도착·회수 일정과 시연 비용 계산</small></span></label>
+            <label class="method"><input type="radio" name="method" value="public"><span><strong>공공 대여 문의</strong><small>기관 안내와 전화로 확인할 항목</small></span></label>
+          </div>
+          <div id="delivery-fields" class="method-fields">
+            <div class="two-fields">
+              <label for="delivery">도착 희망일 <input id="delivery" name="delivery" type="date" required></label>
+              <label for="duration">대여 기간 <select id="duration" name="duration"><option value="3">3일</option><option value="7" selected>7일</option><option value="14">14일</option></select></label>
+            </div>
+            <label for="slot">받을 시간 <select id="slot" name="slot"><option value="am">오전 (09:00–12:00)</option><option value="pm">오후 (13:00–18:00)</option></select></label>
+          </div>
+          <div id="public-fields" class="method-fields source-box" hidden>
+            <a href="https://www.nhis.or.kr/renewal_popup/imgPopup17/" target="_blank" rel="noreferrer">국민건강보험공단 보조기기 대여 안내 ↗</a>
+            <ul><li>선택한 물품의 대여 여부와 재고</li><li>신청 자격, 준비 서류와 방문 장소</li><li>퇴원 전 수령 가능일과 반납 기한</li></ul>
+          </div>
+        </section>
+      </form>
+      <aside class="summary panel" aria-labelledby="summary-heading">
+        <header class="summary-header">
+          <div><p>준비 계획</p><h2 id="summary-heading">일정과 비용</h2></div>
+          <span id="plan-status" class="badge" data-tone="neutral"></span>
+        </header>
+        <div id="summary-detail" class="summary-detail"></div>
+        <p id="validation" class="callout" role="status"></p>
+        <button type="submit" form="plan-form" id="save-plan" class="button primary" disabled>계획 저장</button>
+        <p id="scope-note" class="fine-print">배송 단가와 재고는 시연 데이터입니다. 저장한 계획은 이 브라우저에 보관됩니다.</p>
+      </aside>
+    </div>
+    <section class="panel saved" id="saved" aria-labelledby="saved-heading">
+      <header class="panel-header"><div><h2 id="saved-heading">저장한 계획</h2><p id="saved-helper">계획을 저장하면 가족에게 보낼 메시지를 만들 수 있어요.</p></div></header>
+      <div id="saved-controls" hidden>
+        <label for="share-text" class="sr-only">가족과 공유할 계획</label>
+        <textarea id="share-text" readonly rows="7"></textarea>
+        <div class="saved-actions">
+          <button id="copy-plan" class="button primary" type="button">가족 공유 문구 복사</button>
+          <button id="restore-plan" class="button secondary" type="button">계획 불러오기</button>
+          <button id="clear-plan" class="button bare" type="button">저장 삭제</button>
+        </div>
+      </div>
+      <p class="feedback" id="save-feedback" role="status" hidden></p>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap"><strong>퇴원첫날</strong><span>기말 프로젝트 MVP · 연락처나 환자 정보 없이 시연 가능</span></div></footer>
+  <script>"use strict";
+
+const equipment = {
+  wheelchair: { name: "휠체어", daily: 4000, leadDays: 2 },
+  walker: { name: "보행기", daily: 2000, leadDays: 1 },
+  crutches: { name: "목발", daily: 1000, leadDays: 1 },
+  shower: { name: "샤워 의자", daily: 2500, leadDays: 3 },
+};
+const areas = {
+  gangseo: { name: "서울 강서구", shipping: 16000, extraLeadDays: 0, outOfStock: [] },
+  yangcheon: { name: "서울 양천구", shipping: 20000, extraLeadDays: 1, outOfStock: ["shower"] },
+  other: { name: "기타 지역", shipping: null, extraLeadDays: 0, outOfStock: [] },
+};
+const slots = { am: "오전 (09:00–12:00)", pm: "오후 (13:00–18:00)" };
+const durationOptions = [3, 7, 14];
+const storageKey = "first-day-plan-v1";
+const publicGuide = "https://www.nhis.or.kr/renewal_popup/imgPopup17/";
+const byId = (id) => document.getElementById(id);
+const form = byId("plan-form");
+const formFields = form.elements;
+const itemInputs = [...form.querySelectorAll('input[name="item"]')];
+const saveButton = byId("save-plan");
+const won = (value) => value.toLocaleString("ko-KR") + "원";
+
+function todayKey() {
+  const date = new Date();
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return year + "-" + month + "-" + day;
+}
+
+function validDate(value) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(value + "T00:00:00Z");
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
+function addDays(value, days) {
+  const date = new Date(value + "T00:00:00Z");
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+
+function shortDate(value) {
+  if (!validDate(value)) return "—";
+  const [year, month, day] = value.split("-").map(Number);
+  return (year === Number(todayKey().slice(0, 4)) ? "" : year + "년 ") + month + "월 " + day + "일";
+}
+
+function formPlan() {
+  const method = formFields.method.value;
+  return {
+    region: formFields.region.value,
+    discharge: formFields.discharge.value,
+    items: itemInputs.filter((input) => input.checked).map((input) => input.value),
+    method,
+    delivery: method === "delivery" ? formFields.delivery.value : "",
+    days: Number(formFields.duration.value),
+    slot: formFields.slot.value,
+  };
+}
+
+function assessment(plan, today) {
+  if (!validDate(plan.discharge)) return invalid("퇴원 예정일을 선택해 주세요.", "neutral");
+  if (plan.discharge < today) return invalid("오늘 이후의 퇴원 예정일을 선택해 주세요.");
+  if (!plan.items.length) return invalid("필요한 물품을 한 가지 이상 선택해 주세요.", "neutral");
+
+  if (plan.method === "public") {
+    return {
+      ready: true,
+      tone: "ready",
+      status: "문의 준비",
+      message: "기관에서 재고와 수령일을 확인한 뒤 가족과 일정을 조율하세요.",
+    };
+  }
+
+  const area = areas[plan.region];
+  if (area.shipping === null) return invalid("배송 시연은 강서구와 양천구에서 가능해요. 이 지역은 공공 대여 문의로 준비할 수 있어요.");
+  const missing = plan.items.filter((id) => area.outOfStock.includes(id));
+  if (missing.length) {
+    const names = missing.map((id) => equipment[id].name).join(", ");
+    return invalid(names + " 재고가 없는 시연 상황이에요. 선택을 바꾸거나 공공 대여로 문의해 보세요.");
+  }
+
+  const leadDays = Math.max(...plan.items.map((id) => equipment[id].leadDays));
+  const earliest = addDays(today, leadDays + area.extraLeadDays);
+  if (plan.discharge < earliest) {
+    return invalid("이 물품은 " + shortDate(earliest) + "부터 도착할 수 있어요. 퇴원일까지 받을 수 있는 다른 방법을 확인해 주세요.");
+  }
+  if (!validDate(plan.delivery)) return invalid("도착 희망일을 선택해 주세요. 가장 이른 날짜는 " + shortDate(earliest) + "이에요.", "neutral");
+  if (plan.delivery < earliest) return invalid("선택 물품의 가장 빠른 도착일은 " + shortDate(earliest) + "이에요.");
+  if (plan.delivery > plan.discharge) return invalid("퇴원 예정일 당일이나 그 전에 받을 날짜를 선택해 주세요.");
+
+  const rent = plan.items.reduce((sum, id) => sum + equipment[id].daily * plan.days, 0);
+  return {
+    ready: true,
+    tone: "ready",
+    status: "일정 가능",
+    message: "선택한 물품을 퇴원일까지 받을 수 있는 시연 일정이에요.",
+    returns: addDays(plan.delivery, plan.days),
+    rent,
+    shipping: area.shipping,
+    total: rent + area.shipping,
+  };
+}
+
+function invalid(message, tone = "warn") {
+  return { ready: false, tone, status: tone === "warn" ? "조정 필요" : "입력 대기", message };
+}
+
+function summaryRow(label, value, isTotal = false) {
+  const row = document.createElement("div");
+  row.className = isTotal ? "detail-row total" : "detail-row";
+  const name = document.createElement("dt");
+  const detail = document.createElement("dd");
+  name.textContent = label;
+  detail.textContent = value;
+  row.append(name, detail);
+  return row;
+}
+
+function rowGroup(target, rows) {
+  const list = document.createElement("dl");
+  for (const row of rows) list.append(summaryRow(...row));
+  target.append(list);
+}
+
+function refreshPlan() {
+  const plan = formPlan();
+  const today = todayKey();
+  const report = assessment(plan, today);
+  const usesDelivery = plan.method === "delivery";
+  const region = areas[plan.region];
+  const maxDelivery = validDate(plan.discharge) ? plan.discharge : "";
+  formFields.discharge.min = today;
+  formFields.delivery.min = today;
+  formFields.delivery.max = maxDelivery;
+  byId("delivery-fields").hidden = !usesDelivery;
+  byId("public-fields").hidden = usesDelivery;
+  for (const field of [formFields.delivery, formFields.duration, formFields.slot]) field.disabled = !usesDelivery;
+
+  for (const input of itemInputs) {
+    const detail = input.closest(".item").querySelector(".item-price");
+    const unavailable = usesDelivery && region.outOfStock.includes(input.value);
+    detail.textContent = usesDelivery ? (unavailable ? "시연 재고 없음" : "1일 " + won(equipment[input.value].daily)) : "기관에 대여 여부 문의";
+    detail.dataset.unavailable = String(unavailable);
+  }
+
+  byId("hero-before").textContent = validDate(plan.discharge) ? shortDate(today) : "퇴원 전";
+  byId("hero-delivery").textContent = report.returns ? shortDate(plan.delivery) : (usesDelivery ? "수령일" : "기관 문의");
+  byId("hero-delivery-action").textContent = usesDelivery ? "물품 받기" : "재고·수령일 확인";
+  byId("hero-discharge").textContent = validDate(plan.discharge) ? shortDate(plan.discharge) : "퇴원일";
+
+  const badge = byId("plan-status");
+  badge.textContent = report.status;
+  badge.dataset.tone = report.tone;
+
+  const summary = byId("summary-detail");
+  summary.replaceChildren();
+  rowGroup(summary, [
+    ["퇴원", shortDate(plan.discharge)],
+    ["물품", plan.items.map((id) => equipment[id].name).join(", ") || "선택 대기"],
+    ["수령", usesDelivery ? "문 앞 배송" : "공공 대여 문의"],
+  ]);
+  if (report.returns) {
+    rowGroup(summary, [
+      ["도착", shortDate(plan.delivery) + " · " + (plan.slot === "am" ? "오전" : "오후")],
+      ["회수", shortDate(report.returns)],
+    ]);
+    rowGroup(summary, [
+      ["물품 대여료", won(report.rent)],
+      ["왕복 배송료", won(report.shipping)],
+      ["시연 합계", won(report.total), true],
+    ]);
+  } else if (!usesDelivery) {
+    rowGroup(summary, [["수령일·비용", "기관 문의 후 확인"]]);
+  }
+  const validation = byId("validation");
+  validation.textContent = report.message;
+  validation.dataset.tone = report.tone;
+  saveButton.disabled = !report.ready;
+  saveButton.textContent = usesDelivery ? "배송 계획 저장" : "문의 계획 저장";
+  byId("scope-note").textContent = usesDelivery
+    ? "배송 단가와 재고는 시연 데이터입니다. 저장한 계획은 이 브라우저에 보관됩니다."
+    : "계획을 이 브라우저에 저장하세요. 대여 신청과 일정 확인은 기관에 문의하세요.";
+  return report;
+}
+
+function applyPlan(plan) {
+  formFields.region.value = plan.region;
+  formFields.discharge.value = plan.discharge;
+  formFields.method.value = plan.method;
+  formFields.delivery.value = plan.delivery;
+  formFields.duration.value = String(plan.days);
+  formFields.slot.value = plan.slot;
+  for (const input of itemInputs) input.checked = plan.items.includes(input.value);
+  refreshPlan();
+}
+
+function readSaved() {
+  try {
+    const record = JSON.parse(localStorage.getItem(storageKey));
+    if (!record || !validDate(record.created)) return null;
+    const plan = record.plan;
+    if (!plan || !Object.hasOwn(areas, plan.region) || !validDate(plan.discharge)) return null;
+    if (!Array.isArray(plan.items) || new Set(plan.items).size !== plan.items.length ||
+        !plan.items.every((id) => Object.hasOwn(equipment, id))) return null;
+    if (!["delivery", "public"].includes(plan.method) || !durationOptions.includes(plan.days) ||
+        !Object.hasOwn(slots, plan.slot)) return null;
+    if (plan.method === "delivery" && !validDate(plan.delivery)) return null;
+    return assessment(plan, record.created).ready ? record : null;
+  } catch {
+    return null;
+  }
+}
+
+let saved = readSaved();
+
+function familyMessage(record) {
+  const { plan, created } = record;
+  const report = assessment(plan, created);
+  const lines = [
+    plan.method === "delivery" ? "퇴원첫날 · 배송 계획 (시연)" : "퇴원첫날 · 공공 대여 문의 계획",
+    "퇴원 예정 " + plan.discharge,
+    "지역 " + areas[plan.region].name,
+    "필요 물품 " + plan.items.map((id) => equipment[id].name).join(", "),
+  ];
+  if (plan.method === "delivery") {
+    lines.push(
+      "도착 희망 " + plan.delivery + " " + slots[plan.slot],
+      "회수 예정 " + report.returns + " (" + plan.days + "일 대여)",
+      "시연 합계 " + won(report.total) + " (대여 " + won(report.rent) + " · 왕복 배송 " + won(report.shipping) + ")",
+    );
+  } else {
+    lines.push(
+      "확인할 것 · 대여 가능 품목과 재고 / 신청 요건과 방문 장소 / 퇴원 전 수령과 반납 기한",
+      "공단 대여 안내 " + publicGuide,
+    );
+  }
+  return lines.join("\n");
+}
+
+function showSaved() {
+  byId("saved-controls").hidden = saved === null;
+  byId("saved-helper").textContent = saved
+    ? "아래 메시지를 복사해서 가족이 사용하는 채팅에 붙여 넣으세요."
+    : "계획을 저장하면 가족에게 보낼 메시지를 만들 수 있어요.";
+  byId("share-text").value = saved ? familyMessage(saved) : "";
+}
+
+function saveFeedback(message) {
+  const feedback = byId("save-feedback");
+  feedback.textContent = message;
+  feedback.hidden = !message;
+}
+
+form.addEventListener("input", refreshPlan);
+byId("load-example").addEventListener("click", () => {
+  const today = todayKey();
+  applyPlan({
+    region: "gangseo", discharge: addDays(today, 3), items: ["wheelchair", "walker"],
+    method: "delivery", delivery: addDays(today, 2), days: 7, slot: "am",
+  });
+  formFields.region.focus({ preventScroll: true });
+  byId("planner").scrollIntoView({ block: "start" });
+});
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!refreshPlan().ready) return;
+  saved = { created: todayKey(), plan: formPlan() };
+  let message = "계획을 이 브라우저에 저장했어요.";
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(saved));
+  } catch {
+    message = "이 브라우저에서 저장을 제한하고 있어요. 지금 공유 문구를 복사할 수 있어요.";
+  }
+  showSaved();
+  saveFeedback(message);
+  byId("share-text").focus({ preventScroll: true });
+  byId("saved").scrollIntoView({ block: "start" });
+});
+
+byId("copy-plan").addEventListener("click", async () => {
+  const textarea = byId("share-text");
+  try {
+    await navigator.clipboard.writeText(textarea.value);
+    saveFeedback("공유할 문구를 복사했어요.");
+  } catch {
+    textarea.focus();
+    textarea.select();
+    saveFeedback("공유 문구를 선택했어요. 기기의 복사 메뉴로 복사해 주세요.");
+  }
+});
+
+byId("restore-plan").addEventListener("click", () => {
+  if (!saved) return;
+  applyPlan(saved.plan);
+  formFields.region.focus({ preventScroll: true });
+  byId("planner").scrollIntoView({ block: "start" });
+});
+
+byId("clear-plan").addEventListener("click", () => {
+  try {
+    localStorage.removeItem(storageKey);
+  } catch {
+    saveFeedback("이 브라우저에서 저장소를 사용할 수 없어요.");
+    return;
+  }
+  saved = null;
+  showSaved();
+  saveFeedback("저장한 계획을 삭제했어요.");
+  byId("saved-heading").setAttribute("tabindex", "-1");
+  byId("saved-heading").focus({ preventScroll: true });
+});
+
+refreshPlan();
+showSaved();
+</script>
+</body>
+</html>
